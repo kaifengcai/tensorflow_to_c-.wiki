@@ -1,6 +1,9 @@
 环境配置：
 系统安装 Bazel，Eigen，Protobuf
 
-Bazel：
+安装Bazel：
 sudo apt-get update && sudo apt-get install bazel
-[bazel install](https://docs.bazel.build/versions/master/install-ubuntu.html)
+
+[link for bazel install ](https://docs.bazel.build/versions/master/install-ubuntu.html)
+
+
