@@ -1,4 +1,4 @@
-#1. 环境配置：
+# 1. 环境配置：
 # 系统安装 Bazel，Eigen，Protobuf
 
 # 安装Bazel：
