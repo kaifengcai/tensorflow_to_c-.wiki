@@ -72,5 +72,18 @@ sudo find / -name nsync_cv.h
 替换 /usr/local/include/tf/tensorflow/core/platform/default/mutex.h 的头文件为nsync_cv.h 和 nsync_mu.h 的路径
 例如：#include "tensorflow/contrib/makefile/downloads/nsync/public/nsync_cv.h"
 #include "tensorflow/contrib/makefile/downloads/nsync/public/nsync_mu.h"
+[参考链接](https://github.com/tensorflow/tensorflow/issues/12482)
+
+# 3.运行
+# 运行可执行文件，输入参数 model_path指向之前的包含参数的模型文件 [nn_model_frozen.pb](https://github.com/kaifengcai/tensorflow_to_c-/blob/master/nn_model_frozen.pb)， 输入13 featrue 的值
+model_path=${folder_dir}/model/nn_model_frozen.pb  
+./tfcpp_demo ${model_path} 45.39599991 8.120588303 0.896000028 0.904999971 0.898000002 62.44499969 127.1699982 62.57600021 0.123000003 0.748000026 0.708999991 67.13899994 4.762000084  
+
+# 4.参考链接
+
+
+
+
+
 
 
