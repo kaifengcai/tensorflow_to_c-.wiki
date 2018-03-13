@@ -69,8 +69,8 @@ nsync_cv.h: No such file or directory
 解决：
 sudo find / -name nsync_cv.h
 找到 nsync_cv.h 和 nsync_mu.h 的路径
-替换 /usr/local/include/tf/tensorflow/core/platform/default/mutex.h 的头文件为nsync_cv.h 和 nsync_mu.h 的路径
-例如：
+替换 /usr/local/include/tf/tensorflow/core/platform/default/mutex.h 的头文件为nsync_cv.h 和 nsync_mu.h 的路径  
+例如:  
 #include "tensorflow/contrib/makefile/downloads/nsync/public/nsync_cv.h"
 
 #include "tensorflow/contrib/makefile/downloads/nsync/public/nsync_mu.h"
