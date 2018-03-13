@@ -1,4 +1,20 @@
-# 1. 环境配置：
+# 1. 环境配置：  
+OS Platform and Distribution (e.g., Linux Ubuntu 16.04):  
+Linux Ubuntu 16.04  
+TensorFlow version (use command below):  
+1.6.0  
+Python version:  
+3.6.1  
+Bazel version (if compiling from source):  
+0.11.1  
+protobuf version:  
+3.5.1
+GCC/Compiler version (if compiling from source):  
+5.4.1  
+CUDA/cuDNN version:  
+N/A  
+GPU model and memory:  
+N/A  
 # 系统安装 Bazel，Eigen，Protobuf
 
 # 安装Bazel：
