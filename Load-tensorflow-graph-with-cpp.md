@@ -20,21 +20,15 @@ sudo apt install libeigen3-dev
 [ubuntu16.04+eigen3安装](https://www.cnblogs.com/newneul/p/8256803.html)
 
 # 2. 下载编译tensoeflow源代码：
-# 从github下载tensorflow源代码  
-git clone --recursive https://github.com/tensorflow/tensorflow  
-
-
-  
-## 进入根目录后编译  
+从github下载tensorflow源代码  
+git clone --recursive https://github.com/tensorflow/tensorflow   
+进入根目录后编译  
 ./configure  
 一路回车  
-# 编译生成.so文件, 编译C++ API的库 (建议)  
+编译生成.so文件, 编译C++ API的库  
 bazel build //tensorflow:libtensorflow_cc.so  
-  
-# 也可以选择,编译C API的库  
 bazel build //tensorflow:libtensorflow_framework.so  
-
-# 编译成功，在tensorflow根目录下出现 bazel-bin, bazel-genfiles 等文件夹, 按顺序执行以下命令将对应的libtensorflow_cc.so文件和其他文件拷贝进入 /usr/local/lib/ 目录
+编译成功，在tensorflow根目录下出现 bazel-bin, bazel-genfiles 等文件夹, 按顺序执行以下命令将对应的libtensorflow_cc.so文件和其他文件拷贝进入 /usr/local/lib/ 目录  
 mkdir /usr/local/include/tf  
 cp -r bazel-genfiles/ /usr/local/include/tf/  
 cp -r tensorflow /usr/local/include/tf/  
@@ -43,12 +37,10 @@ cp -r bazel-genfiles/tensorflow /usr/local/include/tf/
 cp -r bazel-bin/tensorflow/libtensorflow_cc.so /usr/local/lib/ 
 cp -r bazel-bin/tensorflow/libtensorflow_framework.so /usr/local/lib/ 
 
-# 2. C++API调用模型和编译
-
-# 下载main function 等：
-[link for main function ](https://github.com/kaifengcai/tensorflow_to_c-)
-
-# cd 到上一步下载的文件的目录下编译：
+# 2. C++API调用模型和编译  
+下载main function 等:  
+[link for main function ](https://github.com/kaifengcai/tensorflow_to_c-)  
+cd 到上一步下载的文件的目录下编译:  
 g++ -std=c++11 -o tfcpp_demo -I/usr/local/include/tf -I/usr/local/include/eigen3 -g -Wall -D_DEBUG -Wshadow -Wno-sign-compare -w  `pkg-config --cflags --libs protobuf` -L/usr/local/lib -ltensorflow_cc -ltensorflow_framework main.cpp ann_model_loader.cpp
 
 # BUG 1
