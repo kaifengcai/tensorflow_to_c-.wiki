@@ -16,7 +16,8 @@ make && make install
 [Ubuntu14.04下安装protobuf 2.6.1](http://blog.csdn.net/lwplwf/article/details/76532804)  
 
 安装 Eigen, 用于矩阵运算  
-sudo apt install libeigen3-dev
+sudo apt install libeigen3-dev  
+[ubuntu16.04+eigen3安装](https://www.cnblogs.com/newneul/p/8256803.html)
 
 # 2. 下载编译tensoeflow源代码：
 # 从github下载tensorflow源代码  
@@ -85,6 +86,7 @@ model_path=${folder_dir}/nn_model_frozen.pb
 [freeze_graph.py 整合模型文件和权重文件](http://blog.csdn.net/czq7511/article/details/72452985)  
 [Tensorflow C++库的编译和使用方法](http://blog.csdn.net/xinchen1234/article/details/78750079)  
 [Exporting trained TensorFlow models to C++ the RIGHT way](https://medium.com/@hamedmp/exporting-trained-tensorflow-models-to-c-the-right-way-cf24b609d183)  
+[bug for "undefined reference to `tensorflow::SessionOptions::SessionOptions()"](https://github.com/tensorflow/tensorflow/issues/12539)
 
 
 
