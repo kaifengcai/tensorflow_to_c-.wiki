@@ -26,8 +26,8 @@ git clone --recursive https://github.com/tensorflow/tensorflow
 
   
 ## 进入根目录后编译  
-./configure
-一路回车
+./configure  
+一路回车  
 # 编译生成.so文件, 编译C++ API的库 (建议)  
 bazel build //tensorflow:libtensorflow_cc.so  
   
