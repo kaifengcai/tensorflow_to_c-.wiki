@@ -19,7 +19,7 @@ make && make install
 安装 Eigen, 用于矩阵运算  
 sudo apt install libeigen3-dev
 
-#2. 下载编译tensoeflow源代码：
+# 2. 下载编译tensoeflow源代码：
 # 从github下载tensorflow源代码  
 git clone --recursive https://github.com/tensorflow/tensorflow  
 
@@ -43,12 +43,34 @@ cp -r bazel-genfiles/tensorflow /usr/local/include/tf/
 cp -r bazel-bin/tensorflow/libtensorflow_cc.so /usr/local/lib/ 
 cp -r bazel-bin/tensorflow/libtensorflow_framework.so /usr/local/lib/ 
 
-#2. C++API调用模型和编译
+# 2. C++API调用模型和编译
 
+# 下载main function 等：
+[link for main function ](https://github.com/kaifengcai/tensorflow_to_c-)
 
-
+# cd 到上一步下载的文件的目录下编译：
 g++ -std=c++11 -o tfcpp_demo -I/usr/local/include/tf -I/usr/local/include/eigen3 -g -Wall -D_DEBUG -Wshadow -Wno-sign-compare -w  `pkg-config --cflags --libs protobuf` -L/usr/local/lib -ltensorflow_cc -ltensorflow_framework main.cpp ann_model_loader.cpp
 
+# BUG 1
+ main.cpp:9:10: fatal error: 'tensorflow/core/public/session.h' file not found   
+原因: 这个应该就是编译阶段没有找到之前编译好的tensorflow_cc.so 文件，检查-I和-L的路径参数
 
+# BUG 2
+fatal error: 'google/protobuf/stubs/common.h' file not found 
+没有成功安装 protobuf文件 
+
+# BUG 3
+/usr/local/include/tf/third_party/eigen3/unsupported/Eigen/CXX11/Tensor:1:10: fatal error: 'unsupported/Eigen/CXX11/Tensor' file not found
+原因： 没有安装或找到Eigen的路径 
+
+# BUG 4 
+nsync_cv.h: No such file or directory
+原因：mutex.h 文件引用路径不全
+解决：
+sudo find / -name nsync_cv.h
+找到 nsync_cv.h 和 nsync_mu.h 的路径
+替换 /usr/local/include/tf/tensorflow/core/platform/default/mutex.h 的头文件为nsync_cv.h 和 nsync_mu.h 的路径
+例如：#include "tensorflow/contrib/makefile/downloads/nsync/public/nsync_cv.h"
+#include "tensorflow/contrib/makefile/downloads/nsync/public/nsync_mu.h"
 
 
