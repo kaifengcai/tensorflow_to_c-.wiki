@@ -15,7 +15,7 @@ make check
 make && make install  
 [Ubuntu14.04下安装protobuf 2.6.1](http://blog.csdn.net/lwplwf/article/details/76532804)  
 
-安装 Eigen, 用于矩阵运算  
+# 安装 Eigen, 用于矩阵运算  
 sudo apt install libeigen3-dev  
 [ubuntu16.04+eigen3安装](https://www.cnblogs.com/newneul/p/8256803.html)
 
