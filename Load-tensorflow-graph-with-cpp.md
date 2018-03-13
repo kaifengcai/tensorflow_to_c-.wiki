@@ -13,8 +13,7 @@ brew install automake libtool
 ./configure  
 make check  
 make && make install  
-
-[link for protubuf install](http://blog.csdn.net/xiangxianghehe/article/details/78928629)
+[Ubuntu14.04下安装protobuf 2.6.1](http://blog.csdn.net/lwplwf/article/details/76532804)  
 
 安装 Eigen, 用于矩阵运算  
 sudo apt install libeigen3-dev
@@ -71,10 +70,8 @@ sudo find / -name nsync_cv.h
 找到 nsync_cv.h 和 nsync_mu.h 的路径
 替换 /usr/local/include/tf/tensorflow/core/platform/default/mutex.h 的头文件为nsync_cv.h 和 nsync_mu.h 的路径  
 例如:  
-#include "tensorflow/contrib/makefile/downloads/nsync/public/nsync_cv.h"
-
-#include "tensorflow/contrib/makefile/downloads/nsync/public/nsync_mu.h"
-
+#include "tensorflow/contrib/makefile/downloads/nsync/public/nsync_cv.h"  
+#include "tensorflow/contrib/makefile/downloads/nsync/public/nsync_mu.h"  
 [参考链接](https://github.com/kaldi-asr/kaldi/issues/1898)
 
 # 3.运行
@@ -84,9 +81,10 @@ model_path=${folder_dir}/nn_model_frozen.pb
 
 # 4.参考链接
 
-[Tensorflow C++ 编译和调用图模型](http://blog.csdn.net/rockingdingo/article/details/75452711)
-[freeze_graph.py 整合模型文件和权重文件](http://blog.csdn.net/czq7511/article/details/72452985)
-[Tensorflow C++库的编译和使用方法](http://blog.csdn.net/xinchen1234/article/details/78750079)
+[Tensorflow C++ 编译和调用图模型](http://blog.csdn.net/rockingdingo/article/details/75452711)  
+[freeze_graph.py 整合模型文件和权重文件](http://blog.csdn.net/czq7511/article/details/72452985)  
+[Tensorflow C++库的编译和使用方法](http://blog.csdn.net/xinchen1234/article/details/78750079)  
+[Exporting trained TensorFlow models to C++ the RIGHT way](https://medium.com/@hamedmp/exporting-trained-tensorflow-models-to-c-the-right-way-cf24b609d183)  
 
 
 
